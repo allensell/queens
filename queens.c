@@ -79,6 +79,22 @@ out:
     return ok;
 }
 
+/* Largest n for which the ASCII board is drawn. */
+#define BOARD_MAX_N 8
+
+/* Draws the board row by row, one queen (Q) per row. */
+static void print_board(long n, const long *col) {
+    for (long i = 1; i <= n; i++) {
+        for (long j = 0; j < n; j++) printf("+---");
+        printf("+\n");
+        for (long j = 1; j <= n; j++)
+            printf("| %c ", col[i] == j ? 'Q' : ' ');
+        printf("|\n");
+    }
+    for (long j = 0; j < n; j++) printf("+---");
+    printf("+\n");
+}
+
 static long parse_n(const char *s, const char *prog) {
     char *end;
     errno = 0;
@@ -118,6 +134,11 @@ int main(int argc, char **argv) {
             printf("n=%ld columns: ", n);
             for (long i = 1; i <= n; i++) printf("%ld ", col[i]);
             printf("\n");
+            if (n <= BOARD_MAX_N) {
+                printf("\n");
+                print_board(n, col);
+                printf("\n");
+            }
         } else {
             printf("n=%ld (column list suppressed for n > 1000)\n", n);
         }
