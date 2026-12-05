@@ -1,0 +1,7 @@
+# Compiled binaries
+/queens
+*.o
+
+# IDE / build output
+.idea/
+cmake-build-*/
