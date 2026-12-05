@@ -5,3 +5,4 @@
 # IDE / build output
 .idea/
 cmake-build-*/
+build/
